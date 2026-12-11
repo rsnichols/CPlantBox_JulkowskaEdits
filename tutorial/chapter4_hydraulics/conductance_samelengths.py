@@ -11,7 +11,8 @@ from plantbox.functional.PlantHydraulicParameters import PlantHydraulicParameter
 from plantbox.visualisation import figure_style
 
 # Simulation parameters
-sim_time = 14  # days of growth; length and surface are matched at this age
+#sim_time = 14
+sim_time = 60  # days of growth; length and surface are matched at this age
 dt = 1
 
 # Shared size at sim_time. Same targets as tutorial/chapter2_structure/day14_match.py.
