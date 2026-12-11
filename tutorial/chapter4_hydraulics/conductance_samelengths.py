@@ -20,10 +20,14 @@ TARGET_SURFACE_CM2 = 20.0
 _LENGTH_FIELDS = ("lmax", "lmaxs", "la", "las", "lb", "lbs", "ln", "lns", "r", "rs")
 
 architectures = [
-    "christmas_tree",
-    "droopy_telephone_pole",
-    "broomstick_2",
-    "telephone_pole",
+    #"christmas_tree",
+    #"droopy_telephone_pole",
+    #"broomstick_2",
+    #"telephone_pole",
+    "broomstick2_C",
+    "broomstick2_B",
+    "broomstick2_dT",
+    
 ]
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
