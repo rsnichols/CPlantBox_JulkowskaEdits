@@ -33,14 +33,20 @@ os.makedirs(results_dir, exist_ok=True)
 
 # Conductivities [kr: 1/day], [kx: cm3/day] — from example6b_xylemflux.py / M3.2 benchmark
 
-#MJ values:
-KR_MAIN = {"p": 6.08e-05, "m": 6.60e-05, "t": 4.69e-04}  # MP, MM, MT
-KR_LAT = {"p": 1.17e-04, "m": 1.17e-04, "t": 2.07e-04}  # LP, LM, LT
-KX_MAIN = {"p": 1.84e-02, "m": 2.43e-03, "t": 2.93e-03}  # MP, MM, MT
-KX_LAT = {"p": 3.47e-03, "m": 2.99e-03, "t": 2.64e-03}  # LP, LM, LT
+#new RN values with new pericycle values: tip2 is used here, very similar to original RN values with diff pericycle
+KR_MAIN = {"p": 2.57e-05, "m": 2.51e-05, "t": 1.95e-04}  # MP, MM, MT
+KR_LAT = {"p": 1.06e-04, "m": 1.15e-04, "t": 2.18e-04}  # LP, LM, LT
+KX_MAIN = {"p": 1.5e-02, "m": 1.57e-02, "t": 1.73e-02}  # MP, MM, MT
+KX_LAT = {"p": 7.34e-03, "m": 5.47e-03, "t": 9.98e-03}  # LP, LM, LT
 
-#RN values:
-#KR_MAIN = {"p": 2.63e-05, "m": 2.65e-05, "t": 1.83e-04}  # MP, MM, MT
+#MJ values:
+#KR_MAIN = {"p": 6.08e-05, "m": 6.60e-05, "t": 4.69e-04}  # MP, MM, MT
+#KR_LAT = {"p": 1.17e-04, "m": 1.17e-04, "t": 2.07e-04}  # LP, LM, LT
+#KX_MAIN = {"p": 1.84e-02, "m": 2.43e-03, "t": 2.93e-03}  # MP, MM, MT
+#KX_LAT = {"p": 3.47e-03, "m": 2.99e-03, "t": 2.64e-03}  # LP, LM, LT
+
+#RN values: - use tip2
+#KR_MAIN = {"p": 2.63e-05, "m": 2.65e-05, "t": 1.83e-04}  # MP, MM, MT 
 #KR_LAT = {"p": 1.05e-04, "m": 1.13e-04, "t": 2.07e-04}  # LP, LM, LT
 #KX_MAIN = {"p": 1.80e-02, "m": 1.48e-02, "t": 1.42e-02}  # MP, MM, MT
 #KX_LAT = {"p": 9.78e-03, "m": 4.66e-03, "t": 1.45e-02}  # LP, LM, LT
