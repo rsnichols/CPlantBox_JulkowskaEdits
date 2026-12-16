@@ -1,0 +1,77 @@
+<plant>
+    <seed name="B_plate_params_v4" subType="0">
+        <parameter name="delayDefinitionRoot" value="0"/>
+        <!--Distance-based lateral delay, as left by rsa_model.py. CPlantBox 2.2.0 reads this name.-->
+        <parameter name="delayDefinitionShoot" value="0"/>
+        <parameter name="maxTil" value="0"/>
+        <parameter name="a" value="0.1"/>
+        <parameter name="delayB" value="0"/>
+        <parameter name="delayRC" value="1e9"/>
+        <parameter name="delaySB" value="1e9"/>
+        <parameter name="delayTil" value="1e9"/>
+        <parameter name="dx" value="0.25"/>
+        <parameter name="dxMin" value="1e-06"/>
+        <parameter name="firstB" value="1e9"/>
+        <!--Basal roots disabled, matching rsa_model.py.-->
+        <parameter name="firstSB" value="1e9"/>
+        <!--Shoot-borne roots disabled.-->
+        <parameter name="firstTil" value="1e9"/>
+        <parameter name="ldelay" value="-1"/>
+        <parameter name="maxB" value="0"/>
+        <parameter name="nC" value="0"/>
+        <parameter name="nz" value="0"/>
+        <parameter name="seedPos.x" value="0"/>
+        <parameter name="seedPos.y" value="0"/>
+        <parameter name="seedPos.z" value="-0.5"/>
+        <!--Seed depth set by rsa_model.py, 0.5 cm.-->
+        <parameter name="simulationTime" value="12.31807867"/>
+        <!--Age at tracing day 12: T_day5 + 7. T_day5 for B is 5.318078666 days.-->
+    </seed>
+    <root name="taproot" subType="1">
+        <parameter name="gf" value="2"/>
+        <!--2 = constant elongation rate until lmax.-->
+        <parameter name="tropismT" value="1"/>
+        <!--Gravitropism. tropismN and tropismS are set in rsa_model.py, not in the JSON.-->
+        <parameter name="a" value="0.025"/>
+        <!--Radius hardcoded in rsa_model.py. The Krs solver does not use this value.-->
+        <parameter name="dx" value="0.1"/>
+        <parameter name="dxMin" value="1e-06"/>
+        <parameter name="la" value="2.841658439"/>
+        <parameter name="lb" value="0.1"/>
+        <parameter name="ldelay" value="-1"/>
+        <parameter name="lmax" value="9.92628875"/>
+        <!--JSON mr_lmax. extend_mr in the Python runs keeps the inter-lateral widening defined past this length; growth itself still stops at lmax.-->
+        <parameter name="ln" value="0.4506215123"/>
+        <parameter name="lnk" value="0.1063107845"/>
+        <parameter name="r" value="1.111255539"/>
+        <parameter name="rlt" value="1e9"/>
+        <parameter name="theta" value="0"/>
+        <parameter name="tropismN" value="2"/>
+        <parameter name="tropismS" value="0.05"/>
+        <!--Deterministic run. Stochastic Krs runs use tropismS 0.15, and standard deviations rs = 0.1*r and lns = 0.25*ln.-->
+        <parameter name="successor" ruleId="0" numLat="1" subType="2" organType="2" percentage="1"/>
+    </root>
+    <root name="lateral" subType="2">
+        <parameter name="gf" value="1"/>
+        <!--Stock XML can only store gf 1 here. The fitted runs replace it after initialization with accelerating growth: rate = r + sL * age, capped at 2 cm/day and at lmax. sL = 0.2728954931 cm/day^2.-->
+        <parameter name="tropismT" value="1"/>
+        <parameter name="a" value="0.015"/>
+        <!--Radius hardcoded in rsa_model.py. The Krs solver does not use this value.-->
+        <parameter name="dx" value="0.1"/>
+        <parameter name="dxMin" value="1e-06"/>
+        <parameter name="la" value="0.1"/>
+        <parameter name="lb" value="0.1"/>
+        <parameter name="ldelay" value="-1"/>
+        <parameter name="lmax" value="8"/>
+        <parameter name="ln" value="0"/>
+        <!--No second-order laterals.-->
+        <parameter name="lnk" value="0"/>
+        <parameter name="r" value="0.4984077858"/>
+        <!--Initial lateral rate rL. With the Python growth law the rate then rises by sL each day.-->
+        <parameter name="rlt" value="1e9"/>
+        <parameter name="theta" value="1.361356817"/>
+        <!--78 degrees from the JSON, stored in radians.-->
+        <parameter name="tropismN" value="1"/>
+        <parameter name="tropismS" value="0.4"/>
+    </root>
+</plant>
