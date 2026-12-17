@@ -89,6 +89,22 @@ LATERAL_SUBTYPES = {2, 3}  # 1st- and 2nd-order laterals
 #Replace with distance-defined segments, not dividing into thirds:
 TIP_CM = 1.5
 ZONE_STEP_CM = 3.0
+KR = {
+    "MT": 0.00011248256882235,     # B1, 0-4.5 cm
+    "MM": 6.437855889856556e-05,   # B6
+    "MP": 6.008990712825221e-05,   # B6
+    "LT": 0.0006756088102824001,   # no barrier
+    "LM": 0.00011913356874615,     # B10
+    "LP": 0.0001188562962444,      # B10
+}
+KX = {
+    "MT": 0.0024196452323774,
+    "MM": 0.0020878181919003,
+    "MP": 0.019371533410728,
+    "LT": 0.0026505086761627,
+    "LM": 0.00400049505204695,
+    "LP": 0.0027129216747029,
+}
 
 def zone_from_tip(dist_cm, is_main):
     """Class of a segment whose centre is dist_cm from its own tip."""
@@ -164,8 +180,8 @@ def apply_six_zone_conductivities(hm, plant, main_subtypes=None, lateral_subtype
         is_main = ms.subTypes[seg_indices[0]] in main_subtypes
         for si in seg_indices:
             zone = zone_from_tip(ms.distanceTip[si], is_main)
-            kr[si] = kr_map[zone]
-            kx[si] = kx_map[zone]
+            kr[si] = KR[zone]
+            kx[si] = KX[zone]
     hm.params.setKrValues(kr.tolist())
     hm.params.setKxValues(kx.tolist())
 
