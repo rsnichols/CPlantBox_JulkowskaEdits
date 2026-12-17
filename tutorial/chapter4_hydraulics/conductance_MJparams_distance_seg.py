@@ -164,8 +164,8 @@ def apply_six_zone_conductivities(hm, plant, main_subtypes=None, lateral_subtype
         is_main = ms.subTypes[seg_indices[0]] in main_subtypes
         for si in seg_indices:
             zone = zone_from_tip(ms.distanceTip[si], is_main)
-            kr[si] = KR[zone]
-            kx[si] = KX[zone]
+            kr[si] = kr_map[zone]
+            kx[si] = kx_map[zone]
     hm.params.setKrValues(kr.tolist())
     hm.params.setKxValues(kx.tolist())
 
