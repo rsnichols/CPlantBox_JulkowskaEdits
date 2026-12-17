@@ -17,7 +17,7 @@ dt = 1
 
 # Shared size at sim_time. Same targets as tutorial/chapter2_structure/day14_match.py.
 TARGET_LENGTH_CM = 30.0
-TARGET_SURFACE_CM2 = 20.0
+TARGET_SURFACE_CM2 = 3.5
 _LENGTH_FIELDS = ("lmax", "lmaxs", "la", "las", "lb", "lbs", "ln", "lns", "r", "rs")
 
 architectures = [
