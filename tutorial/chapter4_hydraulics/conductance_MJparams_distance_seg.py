@@ -93,8 +93,8 @@ ZONE_STEP_CM = 3.0
 def zone_from_tip(dist_cm, is_main):
     """Class of a segment whose centre is dist_cm from its own tip."""
     if is_main:
-        if dist_cm < TIP_CM:
-            return "MT0"          # 0–1.5 cm, no barrier
+       # if dist_cm < TIP_CM:
+        #    return "MT0"          # 0–1.5 cm, no barrier
         if dist_cm < TIP_CM + ZONE_STEP_CM:
             return "MT"           # 1.5–4.5 cm, B1
         if dist_cm < TIP_CM + 2.0 * ZONE_STEP_CM:
