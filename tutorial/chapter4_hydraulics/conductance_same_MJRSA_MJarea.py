@@ -39,10 +39,10 @@ os.makedirs(results_dir, exist_ok=True)
 # Conductivities [kr: 1/day], [kx: cm3/day] — from example6b_xylemflux.py / M3.2 benchmark
 
 #new RN values with B6 and working GRANAR steles: - closer to MJ values, but more dramatic trend (MT2 is used, which is the highest!!)
-#KR_MAIN = {"p": 5.63e-05, "m": 6.09e-05, "t": 2.24e-04}  # MP, MM, MT -- changed, closer to MJ
-#KR_LAT = {"p": 1.19e-04, "m": 1.22e-04, "t": 2.57e-04}  # LP, LM, LT
-#KX_MAIN = {"p": 7.27e-02, "m": 1.4e-02, "t": 1.19e-02}  # MP, MM, MT -- very different/bigger for P than RN's value before; why is MT axial diff depending on barrier?
-#KX_LAT = {"p": 1.42e-02, "m": 7.18e-03, "t": 3.92e-03}  # LP, LM, LT -- very different/bigger for P than RN's value before
+KR_MAIN = {"p": 5.63e-05, "m": 6.09e-05, "t": 2.24e-04}  # MP, MM, MT -- changed, closer to MJ
+KR_LAT = {"p": 1.19e-04, "m": 1.22e-04, "t": 2.57e-04}  # LP, LM, LT
+KX_MAIN = {"p": 7.27e-02, "m": 1.4e-02, "t": 1.19e-02}  # MP, MM, MT -- very different/bigger for P than RN's value before; why is MT axial diff depending on barrier?
+KX_LAT = {"p": 1.42e-02, "m": 7.18e-03, "t": 3.92e-03}  # LP, LM, LT -- very different/bigger for P than RN's value before
 
 #different tip setting - new RN values with B6 and working GRANAR steles: - closer to MJ values, but more dramatic trend (MT is used here!!)
 #KR_MAIN = {"p": 5.63e-05, "m": 6.09e-05, "t": 9.10e-05}  # MP, MM, MT
@@ -57,10 +57,10 @@ os.makedirs(results_dir, exist_ok=True)
 #KX_LAT = {"p": 7.34e-03, "m": 5.47e-03, "t": 9.98e-03}  # LP, LM, LT
 
 #MJ values:
-KR_MAIN = {"p": 6.08e-05, "m": 6.60e-05, "t": 4.69e-04}  # MP, MM, MT
-KR_LAT = {"p": 1.17e-04, "m": 1.17e-04, "t": 2.07e-04}  # LP, LM, LT -- always was similar to RN's values
-KX_MAIN = {"p": 1.84e-02, "m": 2.43e-03, "t": 2.93e-03}  # MP, MM, MT
-KX_LAT = {"p": 3.47e-03, "m": 2.99e-03, "t": 2.64e-03}  # LP, LM, LT
+#KR_MAIN = {"p": 6.08e-05, "m": 6.60e-05, "t": 4.69e-04}  # MP, MM, MT
+#KR_LAT = {"p": 1.17e-04, "m": 1.17e-04, "t": 2.07e-04}  # LP, LM, LT -- always was similar to RN's values
+#KX_MAIN = {"p": 1.84e-02, "m": 2.43e-03, "t": 2.93e-03}  # MP, MM, MT
+#KX_LAT = {"p": 3.47e-03, "m": 2.99e-03, "t": 2.64e-03}  # LP, LM, LT
 
 #RN values: - use tip2
 #KR_MAIN = {"p": 2.63e-05, "m": 2.65e-05, "t": 1.83e-04}  # MP, MM, MT 
